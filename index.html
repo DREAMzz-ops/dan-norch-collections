@@ -320,7 +320,7 @@
       { name: "The perfect finishing touch", category: "Shoes", detail: "A step in the right direction", tag: "Well loved", image: "photo-1543163521-1bf539c55dd2" },
       { name: "Golden hour chain", category: "Jewelry", detail: "A beautiful detail, every day", tag: "A favorite", image: "photo-1611652022419-a9419f74343d" },
       { name: "Made-to-move sneakers", category: "Shoes", detail: "Comfort with a considered edge", tag: "Everyday", image: "photo-1542291026-7eec264c27ff" },
-      { name: "The considered belt", category: "Accessories", detail: "The detail that pulls it together", tag: "Finishing touch", image: "photo-1627123424574-724758594e93" },
+      { name: "The considered belt", category: "Accessories", detail: "The detail that pulls it together", tag: "Finishing touch", image: "belt.jpg" },
       { name: "Your new favorite bag", category: "Bags", detail: "An outing essential", tag: "Just in", image: "photo-1584917865442-de89df76afd3" }
     ];
 
@@ -342,7 +342,7 @@
       grid.innerHTML = visibleProducts.map((product) => `
         <article class="product-card">
           <div class="product-image-wrap">
-            <img class="product-image" src="https://images.unsplash.com/${product.image}?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="${product.name}" loading="lazy">
+            <img class="product-image" src="${product.image.startsWith("photo-") ? `https://images.unsplash.com/${product.image}?auto=format&amp;fit=crop&amp;w=700&amp;q=80` : product.image}" alt="${product.name}" loading="lazy">
             <span class="product-tag">${product.tag}</span>
             <button class="add-button" type="button" data-product="${product.name}">ADD TO BAG</button>
           </div>
